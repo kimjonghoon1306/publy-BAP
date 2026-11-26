@@ -4844,9 +4844,10 @@ POST3: (제목)|(이유)
         {/* ── 🔒 무료체험 만료 잠금(페이월) — 무료 7일 끝나면 전체 기능 잠금. 결제 전까지 이 화면이 덮음 ── */}
         {locked && (
           <div style={{position:"fixed",inset:0,zIndex:2147483000,background:"rgba(15,10,20,.82)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
-            <div style={{width:"100%",maxWidth:430,background:"var(--card,#fff)",color:"var(--text,#1a1a1a)",borderRadius:24,padding:"32px 26px 26px",boxShadow:"0 30px 90px rgba(0,0,0,.6)",border:"1px solid rgba(255,111,165,.4)",textAlign:"center",animation:"fadeUp .3s ease"}}>
+            <div role="dialog" aria-modal="true" aria-labelledby="trial-expired-title" style={{position:"relative",width:"100%",maxWidth:430,maxHeight:"100%",overflowY:"auto",boxSizing:"border-box",background:"var(--card,#fff)",color:"var(--text,#1a1a1a)",borderRadius:24,padding:"32px 26px 26px",boxShadow:"0 30px 90px rgba(0,0,0,.6)",border:"1px solid rgba(255,111,165,.4)",textAlign:"center",animation:"fadeUp .3s ease"}}>
+              <button type="button" onClick={onLogout} aria-label="닫고 로그인 화면으로 돌아가기" style={{position:"absolute",top:10,right:10,minWidth:44,minHeight:44,background:"transparent",border:"1px solid var(--border,#ddd)",color:"var(--text2,#666)",borderRadius:10,fontSize:22,cursor:"pointer"}}>×</button>
               <div style={{fontSize:52,marginBottom:8}}>🔒</div>
-              <div style={{fontSize:21,fontWeight:900,letterSpacing:"-.02em",marginBottom:10,color:"var(--text,#1a1a1a)"}}>무료 체험이 끝났어요</div>
+              <div id="trial-expired-title" style={{fontSize:21,fontWeight:900,letterSpacing:"-.02em",marginBottom:10,color:"var(--text,#1a1a1a)"}}>무료 체험이 끝났어요</div>
               <div style={{fontSize:14,lineHeight:1.7,color:"var(--text2,#555)",marginBottom:6}}>퍼블리의 <b style={{color:"#ff4d8d"}}>모든 기능</b>은 회원가입 후 <b style={{color:"#ff4d8d"}}>7일간 무료</b>로 드려요.</div>
               <div style={{fontSize:14,lineHeight:1.7,color:"var(--text2,#555)",marginBottom:22}}>체험 기간이 끝나 지금은 사용이 잠겼어요.<br/>계속 이용하시려면 <b>결제</b>가 필요해요.</div>
               <a href="https://open.kakao.com/o/s0lQ66wi" target="_blank" rel="noopener noreferrer"
@@ -4854,7 +4855,10 @@ POST3: (제목)|(이유)
                 💬 카톡으로 결제 문의하기
               </a>
               <div style={{fontSize:12,color:"var(--text3,#999)",marginBottom:16}}>버튼을 누르면 카카오톡 상담으로 연결돼요.</div>
-              <button onClick={()=>window.location.reload()} style={{background:"transparent",border:"1px solid var(--border,#ddd)",color:"var(--text2,#666)",borderRadius:10,padding:"9px 16px",fontSize:12.5,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>결제 완료 후 새로고침</button>
+              <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:8}}>
+                <button type="button" onClick={()=>window.location.reload()} style={{background:"transparent",border:"1px solid var(--border,#ddd)",color:"var(--text2,#666)",borderRadius:10,padding:"9px 16px",fontSize:12.5,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>결제 완료 후 새로고침</button>
+                <button type="button" onClick={onLogout} style={{background:"var(--accent-bg)",border:"1px solid var(--border,#ddd)",color:"var(--text,#1a1a1a)",borderRadius:10,padding:"9px 16px",fontSize:12.5,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>다른 계정으로 로그인</button>
+              </div>
             </div>
           </div>
         )}
@@ -5069,7 +5073,7 @@ POST3: (제목)|(이유)
               )}
             </div>
 
-            <button className="logout-btn" onClick={()=>{window.electron?.unregisterUser(user.id);onLogout();}}>로그아웃</button>
+            <button className="logout-btn" onClick={onLogout}>로그아웃</button>
           </div>
         </div>
 
